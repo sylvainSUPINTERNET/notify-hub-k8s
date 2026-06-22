@@ -1,0 +1,22 @@
+
+backend:
+  image: hashicorp/http-echo
+  tag: "1.0"
+  replicaCount: 1
+  pullPolicy: IfNotPresent
+  containerPort: 5678
+  text: "Hello Kubernetes"
+  service:
+    type: ClusterIP
+    port: 80
+  ingress:
+    host: api.local-notifyhub.com
+  configmap:
+    config_data: "hello_from_config"
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"

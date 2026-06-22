@@ -1,0 +1,2 @@
+start {{ include "backend.fullname" . }}
+        - replicaCount : {{ .Values.backend.replicaCount }}
