@@ -1,5 +1,6 @@
 
 backend:
+  namespace: backend
   image: hashicorp/http-echo
   tag: "1.0"
   replicaCount: 1

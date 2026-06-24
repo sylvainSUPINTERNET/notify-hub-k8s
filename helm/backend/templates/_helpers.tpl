@@ -51,6 +51,13 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Resolve namespace for namespaced resources.
+*/}}
+{{- define "backend.namespace" -}}
+{{- default .Release.Namespace .Values.backend.namespace -}}
+{{- end }}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "backend.serviceAccountName" -}}
